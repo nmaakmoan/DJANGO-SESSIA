@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>{{ author.name }}</title>
+</head>
+<body>
+    <h1>{{ author.name }}</h1>
+    <h2>Книги автора</h2>
+    <ul>
+        {% for book in books %}
+            <li>{{ book.title }} — {{ book.year }}</li>
+        {% empty %}
+            <li>У этого автора пока нет книг.</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'book_list' %}">К списку книг</a>
+</body>
+</html>

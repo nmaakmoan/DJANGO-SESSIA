@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Список книг</title>
+</head>
+<body>
+    <h1>Список книг</h1>
+    <form method="get">
+        <label for="q">Поиск по названию:</label>
+        <input id="q" type="search" name="q" value="{{ query }}">
+        <button type="submit">Найти</button>
+    </form>
+
+    <ul>
+        {% for book in books %}
+            <li>
+                {{ book.title }} — {{ book.year }} —
+                <a href="{% url 'author_detail' book.author.pk %}">{{ book.author.name }}</a>
+            </li>
+        {% empty %}
+            <li>Книги не найдены.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
